@@ -1,0 +1,9 @@
+# About the Idea
+The idea is to create an application that takes images then;
+1. Remove the noises,
+2. Detect edges of the papers,
+3. Crop as per the image and transform the image to make it flat paper,
+4. Apply filters or image transformations techniques,
+5. Convert image to the PDF,
+6. Enrich the PDF using OCR,
+7. If possible, do this for multiple images and then merge into a single file.
