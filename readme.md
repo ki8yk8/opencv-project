@@ -1,5 +1,6 @@
 # Tutorials Followed
 - [OpenCV full course by FreeCodeCamp.org](https://www.youtube.com/watch?v=oXlwWbU8l2o)
+- [OpenCV Official Docs](https://docs.opencv.org/4.12.0/)
 
 # About the Idea
 The idea is to create an application that takes images then;
