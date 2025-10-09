@@ -1,10 +1,13 @@
 # Reference: https://docs.opencv.org/4.12.0/dc/da5/tutorial_py_drawing_functions.html
+# Refernce: time-measurement https://docs.opencv.org/4.12.0/dc/d71/tutorial_py_optimization.html
 import numpy as np
 import cv2 as cv
 from read import read_and_display
 
 
 def add_trying_transformations(frame: np.ndarray) -> np.ndarray:
+		start_ticks = cv.getTickCount()
+
 		# drawing a line
 		cv.line(frame, pt1=(0, 0), pt2=(
 				100, 100), color=(20, 255, 50), thickness=5)
@@ -30,10 +33,14 @@ def add_trying_transformations(frame: np.ndarray) -> np.ndarray:
 		font = cv.FONT_HERSHEY_SIMPLEX
 		cv.putText(frame, "Trying", org=(10, 500), fontFace=font,
 							 fontScale=10, color=(255, 255, 255), thickness=2)
+		
+		end_ticks = cv.getTickCount()
+		print(f"Total time taken to operate = {(end_ticks-start_ticks)/cv.getTickFrequency():.4f} seconds.")
 		return frame
 
 
 def draw_watermark_logo(frame, top_left=(10, 10), size=256):
+		start_ticks = cv.getTickCount()
 		l, t = top_left[0], top_left[1]
 		r, b = l+size, t+size
 			
@@ -67,6 +74,9 @@ def draw_watermark_logo(frame, top_left=(10, 10), size=256):
 		font = cv.FONT_HERSHEY_SIMPLEX
 		cv.putText(frame, "K", org=(l+rem(0.10)*rem(0.027)//2, b-rem(0.10)*rem(0.027)//2), fontFace=font,
 							 fontScale=rem(0.02), color=blue, thickness=rem(0.10), lineType=cv.LINE_AA)
+		
+		end_ticks = cv.getTickCount()
+		print(f"Total time taken to operate = {(end_ticks-start_ticks)/cv.getTickFrequency():.8f} seconds.")
 
 		return frame
 

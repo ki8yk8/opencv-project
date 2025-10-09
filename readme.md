@@ -15,3 +15,4 @@ The idea is to create an application that takes images then;
 # Things Learnt Step by Step
 1. Read, display and transfrom images and videoes [`read.py`](./utils/read.py)
 2. Draw geometric shapes with OpenCV. Created logo using shapes. [`drawing_functions.py`](./utils/drawing_functions.py)
+3. Optimization and measuring performance. [OpenCV 12.0 Docs](https://docs.opencv.org/4.12.0/dc/d71/tutorial_py_optimization.html)
