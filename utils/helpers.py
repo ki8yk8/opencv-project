@@ -12,6 +12,7 @@ def resize_proportionally(frame, /, width=500):
 	return cv.resize(frame, (nw, nh))
 	
 def show_image(winname, frame):
+	frame = frame.copy()
 	# while showing proportionality should be maintained but image should be resized small for proper view
 	resized_frame = resize_proportionally(frame, width=600)
 	cv.imshow(winname, resized_frame)

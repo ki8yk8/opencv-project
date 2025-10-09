@@ -17,7 +17,13 @@ def get_corner_points(frame, /, visualize=False):
 
 
 def visualize_corner_points(frame, corner_points):
+    frame = frame.copy()
+    
     cv.polylines(frame, pts=np.array(
         [corner_points]), isClosed=True, color=(6, 245, 145), thickness=10)
+
+		# add circles on the top that are big for better visualizations
+    for pt in corner_points:
+        cv.circle(frame, center=pt, radius=50, color=(6, 245, 145), thickness=-1)
 
     show_image("Corner points visualized", frame)
