@@ -33,9 +33,32 @@ def add_trying_transformations(frame: np.ndarray) -> np.ndarray:
     return frame
 
 
+def draw_watermark_logo(frame, top_left=(10, 10), size=256):
+    l, t = top_left[0], top_left[1]
+    r, b = l+size, t+size
+			
+		# percentage of size
+    rem = lambda p: int(p * size)
+    
+		# rectangle
+    cv.rectangle(frame, pt1=(l, t), pt2=(r, b), color=(255, 0, 0), thickness=-1)
+    # cat ears at bottom
+    cv.fillPoly(frame, pts=[np.array([[r, b], [r, b-rem(0.15)], [r-rem(0.15), b]])], color=(255, 255, 255))
+    
+		# white circle
+    cv.circle(frame, center=((l+r)//2, (t+b)//2), radius=((r-1)//2)-rem(0.05), color=(255, 255, 255), thickness=-1)
+    
+    # inner white k; one assumption is fontscale * thickness == height nearly
+    font = cv.FONT_HERSHEY_SIMPLEX
+    cv.putText(frame, "K", org=(l+22*6//2, b-22*6//2), fontFace=font,
+               fontScale=6, color=(255, 0, 0), thickness=22, lineType=cv.LINE_AA)
+
+    return frame
+
+
 if __name__ == "__main__":
     read_and_display(
         img_path="./assets/images/sample.jpg",
-        transformation=add_trying_transformations,
+        transformation=draw_watermark_logo,
         window_name="Drawing functions practice"
     )
