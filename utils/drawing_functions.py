@@ -55,7 +55,7 @@ def draw_watermark_logo(frame, top_left=(10, 10), size=256):
 		cv.line(frame, pt1=(l+rem(0.15), b-rem(0.075)), pt2=(r-rem(0.15), b-rem(0.075)), color=blue, thickness=rem(0.15))
 
 		# rectangle
-		cv.rectangle(frame, pt1=(l+20, t+20), pt2=(r-20, b-20), color=blue, thickness=-1)
+		cv.rectangle(frame, pt1=(l+rem(0.15), t+rem(0.15)), pt2=(r-rem(0.15), b-rem(0.15)), color=blue, thickness=-1)
 
 		# cat ears at bottom
 		cv.fillPoly(frame, pts=[np.array([[r, b], [r, b-rem(0.15)], [r-rem(0.15), b]])], color=(255, 255, 255))
@@ -65,8 +65,8 @@ def draw_watermark_logo(frame, top_left=(10, 10), size=256):
 		
 		# inner white k; one assumption is fontscale * thickness == height nearly
 		font = cv.FONT_HERSHEY_SIMPLEX
-		cv.putText(frame, "K", org=(l+22*6//2, b-22*6//2), fontFace=font,
-							 fontScale=6, color=blue, thickness=22, lineType=cv.LINE_AA)
+		cv.putText(frame, "K", org=(l+rem(0.10)*rem(0.027)//2, b-rem(0.10)*rem(0.027)//2), fontFace=font,
+							 fontScale=rem(0.02), color=blue, thickness=rem(0.10), lineType=cv.LINE_AA)
 
 		return frame
 
