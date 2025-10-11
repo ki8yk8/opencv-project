@@ -3,9 +3,17 @@ import numpy as np
 
 from utils.paper_edge import get_corner_points
 from utils.prespective import flatten_image
-from utils.effects import denoise_image
+from utils.effects import denoise_image, grayscale, simple_thresholding
 from utils.helpers import show_image
 
+EFFECTS = {
+	"grayscale": grayscale,
+	"binary": simple_thresholding(type="b/w", invert=False),
+	"binary inverse": simple_thresholding(type="b/w", invert=True),
+	"trunc": simple_thresholding(type="trunc"),
+	"tozero": simple_thresholding(type="tozero"),
+	"tozero inverse": simple_thresholding(type="tozero", invert=True),
+}
 
 def main(image_path, /, save_path, visualize=False):
 		image_frame = cv.imread(image_path)
@@ -13,11 +21,15 @@ def main(image_path, /, save_path, visualize=False):
 
 		# denoise the given image
 		denoised_frame = denoise_image(image_frame, visualize=visualize)
+		denoised_frame = image_frame
 
 		# get the corner points for the given image
 		corner_points = get_corner_points(denoised_frame, visualize=visualize)
 		flattened_frame = flatten_image(
 				denoised_frame, corner_points, visualize=visualize)
+		
+		flattened_frame = EFFECTS["binary"](flattened_frame, visualize=True)
+
 
 		if visualize:
 				cv.destroyAllWindows()
