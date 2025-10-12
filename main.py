@@ -21,7 +21,7 @@ EFFECTS = {
 def main(image_path, /, save_path, visualize=False):
 		image_frame = cv.imread(image_path)
 		if visualize:
-			show_image("Input image", image_frame)
+				show_image("Input image", image_frame)
 
 		# denoise the given image
 		# denoised_frame = denoise_image(image_frame, visualize=visualize)
@@ -42,10 +42,13 @@ def main(image_path, /, save_path, visualize=False):
 
 
 if __name__ == "__main__":
-		parser = argparse.ArgumentParser(description="Converts images to PDFs by cropping easily")
+		parser = argparse.ArgumentParser(
+				description="Converts images to PDFs by cropping easily")
 
-		parser.add_argument("-i", "--input", help="Input folder path. All the images inside this folder is used for making PDF", required=True)
-		parser.add_argument("-o", "--output", help="Name of output PDF file", required=True)
+		parser.add_argument(
+				"-i", "--input", help="Input folder path. All the images inside this folder is used for making PDF", required=True)
+		parser.add_argument(
+				"-o", "--output", help="Name of output PDF file", required=True)
 
 		# parses the arguments
 		args = parser.parse_args()
@@ -54,28 +57,51 @@ if __name__ == "__main__":
 
 		# check if the input folder exists
 		if not os.path.exists(input_path):
-			raise Exception("Given input folder doesn't exists")
+				raise Exception("Given input folder doesn't exists")
 
 		# user enters the path of the folder and all the images inside it are fetched
 		all_files = []
 		for path, name, filenames in os.walk(input_path):
-			all_files = filenames
+				all_files = filenames
 
 		# filtering only image files
 		valid_extensions = ["png", "jpg", "jpeg"]
 		all_files = [f for f in all_files if f.split(".")[-1] in valid_extensions]
 
 		if len(all_files) == 0:
-			raise Exception("The folder is empty or, the folder doesn't contains valid .png or .jpg or .jpeg file")
-		
+				raise Exception(
+						"The folder is empty or, the folder doesn't contains valid .png or .jpg or .jpeg file")
+
 		print(f"Found {len(all_files)} image files\n")
 
 		# process each of the file individually and store it in temp folder
-		for path in all_files:
-			main(os.path.join(input_path, path), save_path=f"./assets/temp/{path.split('/')[-1]}")
+		# for path in all_files:
+		# 	main(os.path.join(input_path, path), save_path=f"./assets/temp/{path.split('/')[-1]}")
 
-		# then, each images output is stored in a temp file
 		# add the input for the effects here; and the user should be able to choose one of the option; try it or loop it through CLI
+		effect_id = None
+		while True:
+				print("Select one of the effects for the images:")
+
+				for i, effect in enumerate(EFFECTS.keys()):
+						print(f"\t{i}. {effect}")
+				print(f"\t{len(EFFECTS.keys())}. No effects")
+
+				effect_id = int(input("Enter an ID of effect: "))
+				if 0 > effect_id or effect_id > len(EFFECTS.keys()):
+						print("The effect id is out of range. Please try again.\n")
+				else:
+						print(f"You have selected {list(EFFECTS.keys())[effect_id]}\n")
+						break
+
 		# update the temp
+		if not effect_id == len(EFFECTS.keys()):
+				for path in all_files:
+						temp_path = os.path.join("./assets/temp", path)
+
+						image = cv.imread(temp_path)
+						dst = EFFECTS[list(EFFECTS.keys())[effect_id]](image)
+						cv.imwrite(temp_path, dst)
+
 		# apply the watermark if --watermark
 		# arrange everything in one PDF and export as a single PDF with given name
