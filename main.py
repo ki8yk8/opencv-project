@@ -102,6 +102,7 @@ if __name__ == "__main__":
 						image = cv.imread(temp_path)
 						dst = EFFECTS[list(EFFECTS.keys())[effect_id]](image)
 						cv.imwrite(temp_path, dst)
+				print("Completed adding effects\n")
 
 		# apply the watermark if --watermark
 		# arrange everything in one PDF and export as a single PDF with given name
