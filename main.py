@@ -7,6 +7,7 @@ from utils.paper_edge import get_corner_points
 from utils.prespective import flatten_image
 from utils.effects import denoise_image, grayscale, simple_thresholding
 from utils.helpers import show_image
+from utils.drawing_functions import draw_watermark_logo
 
 EFFECTS = {
 		"grayscale": grayscale,
@@ -49,11 +50,13 @@ if __name__ == "__main__":
 				"-i", "--input", help="Input folder path. All the images inside this folder is used for making PDF", required=True)
 		parser.add_argument(
 				"-o", "--output", help="Name of output PDF file", required=True)
+		parser.add_argument("--no-watermark", help="Removes watermark", action="store_true")
 
 		# parses the arguments
 		args = parser.parse_args()
 
 		input_path, output_path = args.input, args.output
+		watermark = not args.no_watermark
 
 		# check if the input folder exists
 		if not os.path.exists(input_path):
@@ -104,5 +107,15 @@ if __name__ == "__main__":
 						cv.imwrite(temp_path, dst)
 				print("Completed adding effects\n")
 
-		# apply the watermark if --watermark
+		# apply the watermark if --no-watermark not present
+		if watermark:
+				for path in all_files:
+						temp_path = os.path.join("./assets/temp", path)
+
+						image = cv.imread(temp_path)
+						draw_watermark_logo(image, size=10)
+
+						cv.imwrite(temp_path, image)
+				print("Added watermark to the image\n")
+
 		# arrange everything in one PDF and export as a single PDF with given name
