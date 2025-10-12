@@ -50,15 +50,15 @@ if __name__ == "__main__":
 		# parses the arguments
 		args = parser.parse_args()
 
-		input, output = args.input, args.output
+		input_path, output_path = args.input, args.output
 
 		# check if the input folder exists
-		if not os.path.exists(input):
+		if not os.path.exists(input_path):
 			raise Exception("Given input folder doesn't exists")
 
 		# user enters the path of the folder and all the images inside it are fetched
 		all_files = []
-		for path, name, filenames in os.walk(input):
+		for path, name, filenames in os.walk(input_path):
 			all_files = filenames
 
 		# filtering only image files
@@ -69,6 +69,10 @@ if __name__ == "__main__":
 			raise Exception("The folder is empty or, the folder doesn't contains valid .png or .jpg or .jpeg file")
 		
 		print(f"Found {len(all_files)} image files\n")
+
+		# process each of the file individually and store it in temp folder
+		for path in all_files:
+			main(os.path.join(input_path, path), save_path=f"./assets/temp/{path.split('/')[-1]}")
 
 		# then, each images output is stored in a temp file
 		# add the input for the effects here; and the user should be able to choose one of the option; try it or loop it through CLI
