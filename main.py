@@ -1,5 +1,5 @@
 import cv2 as cv
-import numpy as np
+import fitz
 import argparse
 import os
 
@@ -119,3 +119,21 @@ if __name__ == "__main__":
 				print("Added watermark to the image\n")
 
 		# arrange everything in one PDF and export as a single PDF with given name
+		doc = fitz.open()
+
+		for path in all_files:
+				temp_path = os.path.join("./assets/temp", path)
+				img = fitz.open(temp_path)
+				pdf_bytes = img.convert_to_pdf()
+
+				# read image as pdf
+				img_pdf = fitz.open("pdf", pdf_bytes)
+				page = doc.new_page(width=img[0].rect.width, height=img[0].rect.height)
+
+				# placing image in the pdf page
+				page.show_pdf_page(img[0].rect, img_pdf, 0)
+			
+		doc.save(output_path)
+		doc.close()
+		print("Saved pdf successfully")
+
