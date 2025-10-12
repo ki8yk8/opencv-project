@@ -8,8 +8,8 @@ from utils.helpers import show_image
 
 EFFECTS = {
 		"grayscale": grayscale,
-		"binary": simple_thresholding(type="b/w", invert=False),
-		"binary inverse": simple_thresholding(type="b/w", invert=True),
+		"binary": simple_thresholding(type="binary", invert=False),
+		"binary inverse": simple_thresholding(type="binary", invert=True),
 		"trunc": simple_thresholding(type="trunc"),
 		"tozero": simple_thresholding(type="tozero"),
 		"tozero inverse": simple_thresholding(type="tozero", invert=True),
@@ -21,7 +21,7 @@ def main(image_path, /, save_path, visualize=False):
 		show_image("Input image", image_frame)
 
 		# denoise the given image
-		denoised_frame = denoise_image(image_frame, visualize=visualize)
+		# denoised_frame = denoise_image(image_frame, visualize=visualize)
 		denoised_frame = image_frame
 
 		# get the corner points for the given image

@@ -11,11 +11,12 @@ def resize_proportionally(frame, /, width=500):
 	# returning resized frame
 	return cv.resize(frame, (nw, nh))
 	
-def show_image(winname, frame):
+def show_image(winname, frame, wait=True):
 	frame = frame.copy()
 	# while showing proportionality should be maintained but image should be resized small for proper view
 	resized_frame = resize_proportionally(frame, width=600)
 	cv.imshow(winname, resized_frame)
 	
 	# wait until a key is pressed
-	cv.waitKey(0)
+	if wait:
+		cv.waitKey(0)
