@@ -1,5 +1,7 @@
 import cv2 as cv
 import numpy as np
+import argparse
+import os
 
 from utils.paper_edge import get_corner_points
 from utils.prespective import flatten_image
@@ -18,7 +20,8 @@ EFFECTS = {
 
 def main(image_path, /, save_path, visualize=False):
 		image_frame = cv.imread(image_path)
-		show_image("Input image", image_frame)
+		if visualize:
+			show_image("Input image", image_frame)
 
 		# denoise the given image
 		# denoised_frame = denoise_image(image_frame, visualize=visualize)
@@ -30,8 +33,6 @@ def main(image_path, /, save_path, visualize=False):
 		flattened_frame = flatten_image(
 				denoised_frame, corner_points, visualize=visualize)
 
-		flattened_frame = EFFECTS["binary"](flattened_frame, visualize=True)
-
 		if visualize:
 				cv.destroyAllWindows()
 
@@ -41,11 +42,36 @@ def main(image_path, /, save_path, visualize=False):
 
 
 if __name__ == "__main__":
+		parser = argparse.ArgumentParser(description="Converts images to PDFs by cropping easily")
+
+		parser.add_argument("-i", "--input", help="Input folder path. All the images inside this folder is used for making PDF", required=True)
+		parser.add_argument("-o", "--output", help="Name of output PDF file", required=True)
+
+		# parses the arguments
+		args = parser.parse_args()
+
+		input, output = args.input, args.output
+
+		# check if the input folder exists
+		if not os.path.exists(input):
+			raise Exception("Given input folder doesn't exists")
+
 		# user enters the path of the folder and all the images inside it are fetched
+		all_files = []
+		for path, name, filenames in os.walk(input):
+			all_files = filenames
+
+		# filtering only image files
+		valid_extensions = ["png", "jpg", "jpeg"]
+		all_files = [f for f in all_files if f.split(".")[-1] in valid_extensions]
+
+		if len(all_files) == 0:
+			raise Exception("The folder is empty or, the folder doesn't contains valid .png or .jpg or .jpeg file")
+		
+		print(f"Found {len(all_files)} image files\n")
+
 		# then, each images output is stored in a temp file
 		# add the input for the effects here; and the user should be able to choose one of the option; try it or loop it through CLI
 		# update the temp
 		# apply the watermark if --watermark
 		# arrange everything in one PDF and export as a single PDF with given name
-		main("./assets/images/sample.jpg",
-				 save_path="./assets/output.png", visualize=True)
