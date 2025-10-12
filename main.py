@@ -25,8 +25,7 @@ def main(image_path, /, save_path, visualize=False):
 				show_image("Input image", image_frame)
 
 		# denoise the given image
-		# denoised_frame = denoise_image(image_frame, visualize=visualize)
-		denoised_frame = image_frame
+		denoised_frame = denoise_image(image_frame, visualize=visualize)
 
 		# get the corner points for the given image
 		# for now let, user click and select the 4 points, also the user when clicked the point again it should disappear
@@ -78,8 +77,8 @@ if __name__ == "__main__":
 		print(f"Found {len(all_files)} image files\n")
 
 		# process each of the file individually and store it in temp folder
-		# for path in all_files:
-		# 	main(os.path.join(input_path, path), save_path=f"./assets/temp/{path.split('/')[-1]}")
+		for path in all_files:
+			main(os.path.join(input_path, path), save_path=f"./assets/temp/{path.split('/')[-1]}")
 
 		# add the input for the effects here; and the user should be able to choose one of the option; try it or loop it through CLI
 		effect_id = None
