@@ -12,6 +12,13 @@ The idea is to create an application that takes images then;
 6. Enrich the PDF using OCR,
 7. If possible, do this for multiple images and then merge into a single file.
 
+## Demo Video
+
+
+https://github.com/user-attachments/assets/0b63819a-f273-414f-9503-0ade7fb25978
+
+
+
 # Things Learnt Step by Step
 1. Read, display and transfrom images and videoes [`read.py`](./utils/read.py)
 2. Draw geometric shapes with OpenCV. Created logo using shapes. [`drawing_functions.py`](./utils/drawing_functions.py)
